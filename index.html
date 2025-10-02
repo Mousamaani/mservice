@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M Service - حلول الأعمال الرقمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: rgba(26, 26, 26, 0.7);
+            --accent: #ffffff;
+            --highlight: #ff3366;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #2d2d2d 100%);
+            color: var(--accent);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 51, 102, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        /* التصميم الأساسي */
+        header {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 1.5rem 3rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: -2px;
+        }
+        
+        .logo span {
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .logo:hover span {
+            transform: translateY(-5px);
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--highlight);
+            transition: var(--transition);
+        }
+        
+        .logo:hover::after {
+            width: 100%;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav ul li {
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--highlight);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            letter-spacing: -3px;
+        }
+        
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+        }
+        
+        .hero h1 span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: textReveal 1s forwards;
+        }
+        
+        .hero h1 .line:nth-child(1) span {
+            animation-delay: 0.2s;
+        }
+        
+        .hero h1 .line:nth-child(2) span {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes textReveal {
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.8s;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1s;
+            border-radius: 50px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--highlight);
+            transform: translateX(-100%);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+        
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+        
+        .btn:hover {
+            color: var(--primary);
+            border-color: var(--highlight);
+        }
+        
+        /* قسم الخدمات */
+        .services {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            margin-bottom: 6rem;
+        }
+        
+        .section-title h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -2px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--highlight);
+            border-radius: 2px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 51, 102, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: var(--transition);
+            border-radius: 30px;
+        }
+        
+        .service-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 51, 102, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(255, 51, 102, 0.2);
+        }
+        
+        .service-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            line-height: 1;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--highlight);
+        }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .service-card p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* قسم من نحن */
+        .about {
+            padding: 8rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            position: relative;
+            border-radius: 80px 80px 0 0;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        
+        .about-content h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+        
+        .about-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: linear-gradient(45deg, #ff3366, #1a1a1a);
+        }
+        
+        .ms-logo {
+            font-size: 8rem;
+            font-weight: 900;
+            color: white;
+
+        }
+        
+        .ms-logo img {
+            width: 15rem;
+            height: 15rem;
+
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 51, 102, 0.7);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 51, 102, 1), 0 0 40px rgba(255, 51, 102, 0.8);
+            }
+        }
+        
+        /* قسم بدء المشروع */
+        .start-project {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+        
+        .start-project::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--highlight), transparent);
+        }
+        
+        .project-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .start-project h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+        
+        .start-project p {
+            font-size: 1.3rem;
+            margin-bottom: 4rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .project-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            text-align: right;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            color: var(--accent);
+            border-radius: 25px;
+        }
+        
+        /* تغيير لون الخلفية عند التركيز على حقل الخدمات */
+        .form-group select:focus {
+            border-color: var(--highlight);
+            outline: none;
+            background: #b48181 !important;
+            box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.2);
+        }
+        
+        /* تغيير لون خلفية الخيارات في القائمة المنسدلة */
+        .form-group select option {
+            background: #b48181;
+            color: var(--accent);
+            padding: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--highlight);
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.2);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+            border-radius: 25px;
+        }
+        
+        /* الفوتر */
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 6rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 80px 80px 0 0;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .footer-col h3:hover {
+            color: var(--highlight);
+            transform: translateY(-3px);
+        }
+        
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            max-width: 400px;
+            transition: var(--transition);
+        }
+        
+        .footer-col p:hover {
+            color: var(--highlight);
+            transform: translateX(5px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            padding-right: 1rem;
+            display: block;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--highlight);
+            opacity: 0;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+        
+        .footer-links a:hover {
+            color: var(--highlight);
+            padding-right: 1.5rem;
+            transform: translateX(-5px);
+        }
+        
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 4rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .copyright:hover {
+            color: var(--highlight);
+        }
+        
+        /* تأثير hover إضافي للنصوص في الفوتر */
+        .footer-col *:not(.footer-links):hover {
+            color: var(--highlight) !important;
+        }
+        
+        /* الأنيميشن */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+            
+            .ms-logo {
+                font-size: 6rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .services {
+                padding: 6rem 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-card {
+                border-radius: 20px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .project-form {
+                padding: 2rem;
+                border-radius: 25px;
+            }
+            
+            .about {
+                border-radius: 40px 40px 0 0;
+            }
+            
+            footer {
+                border-radius: 40px 40px 0 0;
+            }
+            
+            .ms-logo {
+                font-size: 4rem;
+            }
+            
+            .ms-logo img {
+                width: 10rem;
+                height: 10rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo" id="logo">
+                <span>MS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                <div class="line"><span>نحو مستقبل</span></div>
+                <div class="line"><span>رقمي استثنائي</span></div>
+            </h1>
+            <p>نقدم حلولاً رقمية متكاملة تجمع بين الإبداع والتكنولوجيا لتحقيق أهداف عملك في العصر الرقمي</p>
+            <a href="#start-project" class="btn">ابدأ مشروعك</a>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>خدماتنا</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll">
+                <div class="service-number">01</div>
+                <div class="service-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3>متاجر إلكترونية</h3>
+                <p>نصمم ونطور متاجر إلكترونية متكاملة تتميز بواجهة مستخدم استثنائية وتجربة تسوق فريدة، مدعومة بأحدث تقنيات التجارة الإلكترونية.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-number">02</div>
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>إدارة الأعمال</h3>
+                <p>نقدم حلول إدارة متكاملة تشمل التخطيط الاستراتيجي، إدارة العمليات، وتحليل البيانات لتحسين أداء شركتك وزيادة أرباحك.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-number">03</div>
+                <div class="service-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>مركز اتصالات</h3>
+                <p>نوفر خدمات كول سنتر متكاملة مع فريق محترف مدرب على أعلى مستوى لخدمة عملائك ورفع مستوى رضاهم عن علامتك التجارية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من نحن -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>من نحن</h2>
+                <p>نحن في M Service نؤمن بقوة التحول الرقمي وقدرته على إحداث تغيير جذري في عالم الأعمال. بتجربة تمتد لسنوات في مجال الحلول الرقمية، نقدم خدمات متكاملة تساعد الشركات على النمو والازدهار.</p>
+                <p>فريقنا مكون من مجموعة من الخبراء والمتخصصين في مختلف المجالات التقنية والتسويقية، يعملون معاً لتقديم حلول مبتكرة تلبي احتياجات عملائنا في العصر الرقمي المتسارع.</p>
+            </div>
+            <div class="about-image">
+                <!-- شعار MS في المنتصف -->
+                <div class="ms-logo">
+                    <img src="ms.png" alt="M Service Logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم بدء المشروع -->
+    <section class="start-project" id="start-project">
+        <div class="project-container">
+            <h2>لنبدأ مشروعك</h2>
+            <p>أخبرنا عن مشروعك وسنعمل معك لتحويله إلى واقع ملموس</p>
+            <div class="project-form">
+                <form id="projectForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">اسم الشركة</label>
+                            <input type="text" id="company">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="service">نوع الخدمة المطلوبة</label>
+                            <select id="service" required>
+                                <option value="">اختر الخدمة</option>
+                                <option value="ecommerce">إنشاء متجر إلكتروني</option>
+                                <option value="management">إدارة الأعمال</option>
+                                <option value="callcenter">كول سنتر</option>
+                                <option value="multiple">خدمات متعددة</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">تفاصيل المشروع</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>M Service</h3>
+                <p>نحن وكالة رقمية متخصصة في تقديم حلول أعمال متكاملة تجمع بين الإبداع والاستراتيجية والتكنولوجيا لمساعدة الشركات على النمو في العصر الرقمي.</p>
+            </div>
+            <div class="footer-col">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#start-project">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>اتصل بنا</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+966123456789">+00962799696077</a></li>
+                    <li><a href="mailto:almaanimousa2003@gmail.com">almaanimousa2003@gmail.com</a></li>
+                    <li><a href="#">Jordan - Zaqa</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+         <p>All Rights Reserved © M Services —2025 </p>
+         <p>Developed by - Mousa Almaani</p>
+        </div>
+    </footer>
+
+    <script>
+        // إرجاع إلى الصفحة الرئيسية عند النقر على اللوجو
+        document.getElementById('logo').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // تفعيل الأنيميشن عند التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // تغيير لون خلفية حقل الخدمات عند التركيز
+            const serviceSelect = document.getElementById('service');
+            serviceSelect.addEventListener('focus', function() {
+                this.style.backgroundColor = '#000000';
+            });
+            
+            serviceSelect.addEventListener('blur', function() {
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+            });
+            
+            // معالجة نموذج بدء المشروع وإرساله عبر البريد الإلكتروني
+            document.getElementById('projectForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // جمع بيانات النموذج
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const company = document.getElementById('company').value;
+                const service = document.getElementById('service').value;
+                const message = document.getElementById('message').value;
+                
+                // إنشاء رابط البريد الإلكتروني
+                const subject = `طلب جديد من ${name}`;
+                const body = `
+الاسم: ${name}
+البريد الإلكتروني: ${email}
+رقم الهاتف: ${phone}
+اسم الشركة: ${company}
+نوع الخدمة: ${service}
+
+تفاصيل المشروع:
+${message}
+                `.trim();
+                
+                // ترميز الرسالة للرابط
+                const encodedSubject = encodeURIComponent(subject);
+                const encodedBody = encodeURIComponent(body);
+                
+                // إنشاء رابط البريد الإلكتروني
+                const mailtoURL = `mailto:almaanimousa2003@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+                
+                // فتح البريد الإلكتروني
+                window.location.href = mailtoURL;
+                
+                // إظهار رسالة تأكيد
+                alert('شكراً لتواصلكم! سيتم فتح بريدك الإلكتروني لإرسال الطلب.');
+                
+                // إعادة تعيين النموذج
+                setTimeout(() => {
+                    this.reset();
+                }, 1000);
+            });
+            
+            // تنعيم التمرير للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
